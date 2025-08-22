@@ -1,0 +1,41 @@
+openapi: 3.0.3
+info: { title: Cat Infer API, version: 1.0.0 }
+paths:
+  /infer:
+    post:
+      summary: Infer cat action from ordered frames
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                frames:
+                  type: array
+                  description: Ordered JPEG frames (1..N)
+                  items: { type: string, format: binary }
+                meta:
+                  type: string
+                  description: JSON string (ts, device_id, env, etc.)
+              required: [frames, meta]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InferResult'
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
+  schemas:
+    InferResult:
+      type: object
+      required: [has_cat, confidence]
+      properties:
+        has_cat: { type: boolean }
+        cat_id: { type: string, nullable: true }
+        action: { type: string, nullable: true, enum: [urination, defecation] }
+        confidence: { type: number, format: float }
