@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cat-contracts-client"
+version = "1.0.0"
+description = "Client SDK for Cat Infer API"
+requires-python = ">=3.10"
+dependencies = ["requests>=2.31"]
+readme = "../README.md"
+authors = [{ name = "HiroshiNov" }]
+
+[tool.setuptools.packages.find]
+where = ["src"]
